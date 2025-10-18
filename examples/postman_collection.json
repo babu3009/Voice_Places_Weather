@@ -1,0 +1,344 @@
+{
+  "info": {
+    "name": "Voice Places API",
+    "description": "Location intelligence with voice input and LLM routing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Text Query - Nearest Airport",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"What is the nearest airport?\",\n  \"lat\": 12.9716,\n  \"lng\": 77.5946\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/text-query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "text-query"]
+        }
+      }
+    },
+    {
+      "name": "Text Query - Metro Advice",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"How far is the nearest metro station?\",\n  \"lat\": 12.9716,\n  \"lng\": 77.5946\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/text-query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "text-query"]
+        }
+      }
+    },
+    {
+      "name": "Text Query - With Provider Override",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-LLM-Provider",
+            "value": "anthropic",
+            "description": "Override LLM provider"
+          },
+          {
+            "key": "X-LLM-Model",
+            "value": "claude-3-5-sonnet-20241022",
+            "description": "Override model"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Find the nearest transit station\",\n  \"lat\": 12.9716,\n  \"lng\": 77.5946\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/text-query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "text-query"]
+        }
+      }
+    },
+    {
+      "name": "Voice Query",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "/path/to/audio.webm",
+              "description": "Audio file (webm, wav, mp3)"
+            },
+            {
+              "key": "lat",
+              "value": "12.9716",
+              "type": "text"
+            },
+            {
+              "key": "lng",
+              "value": "77.5946",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/voice-query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "voice-query"]
+        }
+      }
+    },
+    {
+      "name": "Places - Nearest Airport",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/places/nearest-airport?lat=12.9716&lng=77.5946",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "places", "nearest-airport"],
+          "query": [
+            {
+              "key": "lat",
+              "value": "12.9716"
+            },
+            {
+              "key": "lng",
+              "value": "77.5946"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Places - Metro Options",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/places/metro-options?lat=12.9716&lng=77.5946",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "places", "metro-options"],
+          "query": [
+            {
+              "key": "lat",
+              "value": "12.9716"
+            },
+            {
+              "key": "lng",
+              "value": "77.5946"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Weather - Current (by coordinates)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/weather/current?lat=12.9716&lng=77.5946",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "weather", "current"],
+          "query": [
+            {
+              "key": "lat",
+              "value": "12.9716"
+            },
+            {
+              "key": "lng",
+              "value": "77.5946"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Weather - Current (by location name)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/weather/current?location=Tokyo",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "weather", "current"],
+          "query": [
+            {
+              "key": "location",
+              "value": "Tokyo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Text Query - Weather",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"What's the weather like?\",\n  \"lat\": 12.9716,\n  \"lng\": 77.5946\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/text-query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "text-query"]
+        }
+      }
+    },
+    {
+      "name": "Text Query - Weather in Specific Location",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"How's the weather in New York?\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/text-query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "text-query"]
+        }
+      }
+    },
+    {
+      "name": "Text Query - Landmark Information",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Tell me about Taj Mahal\",\n  \"lat\": 27.1751,\n  \"lng\": 78.0421\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/text-query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "text-query"]
+        }
+      }
+    },
+    {
+      "name": "Text Query - Hotel Search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Find me a Taj Hotel\",\n  \"lat\": 28.5244,\n  \"lng\": 77.1855\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/text-query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "text-query"]
+        }
+      }
+    },
+    {
+      "name": "Text Query - Hotels Near Landmark",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Hotels near Taj Mahal\",\n  \"lat\": 27.1751,\n  \"lng\": 78.0421\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/text-query",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "text-query"]
+        }
+      }
+    }
+  ]
+}
