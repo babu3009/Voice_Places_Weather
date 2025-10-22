@@ -1,0 +1,22 @@
+sequenceDiagram
+  participant U as User (Mic)
+  participant FE as Frontend (MediaRecorder)
+  participant BE as FastAPI (voice)
+  participant STT as STT (OpenAI Whisper / Faster-Whisper)
+  participant Plan as PlannerService
+  participant Dom as Domain Services (Weather/Places)
+  participant Resp as ResponderService
+  participant TTS as Web Speech API
+
+  U->>FE: Speech input
+  FE->>BE: Audio blob
+  BE->>STT: Transcribe audio
+  STT-->>BE: user_text
+  BE->>Plan: Parse intent (with lat/lng)
+  Plan-->>BE: intent + params
+  BE->>Dom: Weather/Places call(s)
+  Dom-->>BE: Results
+  BE->>Resp: assistant_message (persona style)
+  Resp-->>BE: Text reply
+  BE-->>FE: {result, assistant_message}
+  FE->>TTS: Speak assistant_message using selected gender/persona

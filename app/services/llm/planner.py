@@ -18,6 +18,7 @@ class IntentPlan(BaseModel):
         "nearest_airport",
         "metro_advice",
         "weather_query",
+        "weather",
         "landmark_info",
         "hotel_search",
         "chit_chat",
@@ -42,7 +43,7 @@ Your job is to analyze user queries and determine their intent with CONTEXT AWAR
 Available intents:
 1. "nearest_airport" - User wants to find nearby airports
 2. "metro_advice" - User wants metro/subway/transit station information
-3. "weather_query" - User asks about weather/temperature/conditions
+3. "weather" - User asks about weather/temperature/conditions (alias accepted: "weather_query")
 4. "landmark_info" - User asks about famous places, monuments, tourist attractions, historical sites
 5. "hotel_search" - User asks about hotels, accommodations, availability, booking
 6. "chit_chat" - General conversation not related to places or weather
@@ -59,7 +60,7 @@ CRITICAL CONTEXT RULES:
 
 CRITICAL: You must respond with ONLY valid JSON matching this schema:
 {
-  "intent": "nearest_airport" | "metro_advice" | "weather_query" | "landmark_info" | "hotel_search" | "chit_chat" | "unknown",
+    "intent": "nearest_airport" | "metro_advice" | "weather" | "weather_query" | "landmark_info" | "hotel_search" | "chit_chat" | "unknown",
   "params": {
     "lat": number,
     "lng": number,
@@ -86,7 +87,7 @@ User: "Nearest airport"
 Response: {"intent": "nearest_airport", "params": {"lat": 12.97, "lng": 77.59}, "notes": "User wants closest airport"}
 
 User: "How's the weather in Paris?"
-Response: {"intent": "weather_query", "params": {"location_name": "Paris"}, "notes": "User wants weather for specific city"}
+Response: {"intent": "weather", "params": {"location_name": "Paris"}, "notes": "User wants weather for specific city"}
 
 User: "Tell me about Statue of Liberty"
 Response: {"intent": "landmark_info", "params": {"place_name": "Statue of Liberty", "query_type": "info"}, "notes": "User wants landmark information"}
@@ -187,6 +188,11 @@ Analyze the query and return JSON with the intent and parameters."""
                 data["params"] = {}
             data["params"]["lat"] = lat
             data["params"]["lng"] = lng
+
+            # Normalize alias intents for backward compatibility
+            # Prefer internal canonical value "weather_query" even if LLM returns "weather"
+            if isinstance(data, dict) and data.get("intent") == "weather":
+                data["intent"] = "weather_query"
 
             # Validate with Pydantic
             plan = IntentPlan(**data)

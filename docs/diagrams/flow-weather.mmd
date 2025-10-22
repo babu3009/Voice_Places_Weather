@@ -1,0 +1,23 @@
+sequenceDiagram
+  participant U as User
+  participant FE as Frontend (app.js)
+  participant BE as FastAPI (text/voice routers)
+  participant Plan as PlannerService (LLM)
+  participant W as WeatherClient (OpenWeather)
+  participant Resp as ResponderService (LLM)
+  participant TTS as Web Speech API
+
+  U->>FE: "What's the weather here?"
+  FE->>FE: Geolocation watchPosition → lat/lng
+  FE->>BE: POST /text (or /voice) with user_text, lat/lng, persona, LLM headers
+  BE->>Plan: Classify intent (always injects lat/lng)
+  Plan-->>BE: {intent: weather_query|weather, params, notes}
+  BE->>BE: Detect current-location phrases → skip geocode
+  BE->>W: get_weather(lat,lng, units)
+  W-->>BE: Current weather (2.5/weather)
+  BE->>W: reverse_geocode(lat,lng) for display name
+  W-->>BE: Friendly place name
+  BE->>Resp: Generate assistant_message (persona aware)
+  Resp-->>BE: Short reply string
+  BE-->>FE: {result, assistant_message}
+  FE->>TTS: Speak assistant_message (if enabled)

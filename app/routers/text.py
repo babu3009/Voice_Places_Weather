@@ -95,7 +95,7 @@ async def text_query(
             )
             reasoning = result_data.get("reasoning", plan.notes)
 
-        elif plan.intent == "weather_query":
+        elif plan.intent in ("weather_query", "weather"):
             if not weather_client:
                 result_data = {
                     "message": "Weather service is not configured. Please add OPENWEATHER_API_KEY to your .env file."

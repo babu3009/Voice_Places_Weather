@@ -1,0 +1,12 @@
+graph TD
+  U[User] -->|Voice/Text| FE[Frontend]
+  FE -->|Text/Voice query + lat/lng + settings| BE[FastAPI Backend]
+  BE -->|Classify intent| LLMPlanner[PlannerService]
+  LLMPlanner -->|Intent + params| BE
+  BE -->|Domain call| Svc[Domain Services]
+  Svc -->|Weather| OWM[(OpenWeather)]
+  Svc -->|Places| GMaps[(Google Places v1)]
+  BE -->|Compose result| LLMResponder[ResponderService]
+  LLMResponder -->|assistant_message| BE
+  BE -->|JSON result + assistant_message| FE
+  FE -->|Optional speak| TTS[Web Speech API]

@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant U as User
+  participant FE as Frontend
+  participant BE as FastAPI (places route)
+  participant Plan as PlannerService
+  participant S as PlacesService
+  participant G as Google Places (New) v1
+
+  U->>FE: "Find a Taj Hotel near the Taj Mahal"
+  FE->>BE: POST /text with user_text, lat/lng
+  BE->>Plan: Parse intent
+  Plan-->>BE: {intent: hotel_search, params}
+  BE->>S: Nearby search (bias to lat/lng or landmark)
+  S->>G: places/nearby
+  G-->>S: 403 Forbidden (e.g., quota or access)
+  S->>G: Fallback to places/textsearch with location bias & distance sort
+  G-->>S: Results
+  S-->>BE: Normalized place list
+  BE-->>FE: JSON result
