@@ -1,6 +1,37 @@
-# Voice Places - Location Intelligence with Voice Input
+# Voice Places Weather - Location Intelligence with Voice Input
 
 A production-ready Python 3.11 application that combines voice input, LLM intent parsing, and Google Places/Maps APIs to answer location-based queries with real-time traffic data.
+
+## Motivation
+
+This project exists to make voice-first, on-the-go queries safer and more reliable. When you’re driving or walking, you can’t afford wrong directions or noisy screens—hands-free accuracy builds user trust and keeps people focused. Our mobile experience (LiveKit voice agents + GPT-4o-mini for NLU/agent routing) needs a backend that consistently returns the right place, every time.
+
+What’s broken today:
+- Intent vs. entity mismatch: “Locate nearby airport” returning an airport taxi stand.
+- Category conflation: “Where is Taj Mahal” surfacing a hotel named “Taj Mahal.”
+- Nearest vs. relevant: “How far is the nearest metro station” not actually returning the closest.
+
+This repo’s goal: provide a robust POI pipeline and API layer that the mobile client can consume to validate fixes and unblock shipping. It focuses on correctness, clarity, and repeatability.
+
+Approach (high level):
+- Intent + entity parsing with guardrails.
+- Category normalization (airport ≠ taxi stand; landmark ≠ hotel).
+- Distance-aware ranking for “nearest.”
+- Re-query/confirm loop on ambiguous results.
+- Clean REST endpoints with versioning and telemetry.
+
+POC scope:
+- Sample prompts and a small test harness.
+- Reference API with OpenAPI spec.
+- Fallback heuristics when APIs are noisy.
+- Eval scripts for regression testing.
+
+Expected outcomes & success criteria:
+- ≥90% precision@1 on a representative POI test set.
+- “Nearest” within a tight tolerance (e.g., ≤200m or ≤10% of optimal).
+- Integration-ready endpoints and clear, structured logs/telemetry.
+
+Why now: we’re preparing for launch and need to restore user trust with a voice experience that’s accurate, hands-free, and dependable.
 
 ## Features
 
